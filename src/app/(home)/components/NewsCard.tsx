@@ -21,8 +21,9 @@ const NewsCard = ({
                 <Image
                     src={image}
                     alt={title}
-                    fill
-                    className="object-cover"
+                    width={500}
+                    height={500}
+                    className="object-cover w-full h-full"
                 />
             </div>
 

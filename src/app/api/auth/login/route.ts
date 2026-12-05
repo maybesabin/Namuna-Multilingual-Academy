@@ -6,9 +6,11 @@ export async function POST(req: NextRequest) {
   try {
     const { email, password } = await req.json();
 
+    console.log(process.env.ADMIN_PASSWORD_HASH! );
+
     if (email !== process.env.ADMIN_EMAIL) {
       return NextResponse.json(
-        { message: "Invalid credentials" },
+        { message: "Invalid email" },
         { status: 401 }
       );
     }
@@ -33,9 +35,10 @@ export async function POST(req: NextRequest) {
       }
     );
 
-    // Store JWT in an HttpOnly cookie
     const response = NextResponse.json({
       success: true,
+      message: "Login successful",
+      token
     });
 
     response.cookies.set({
@@ -44,7 +47,7 @@ export async function POST(req: NextRequest) {
       httpOnly: true,
       sameSite: "strict",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: 60 * 60 * 24 * 3, // stores for 3 days
     });
 
     return response;
