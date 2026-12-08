@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import logo from '../../public/logo.jpeg'
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner"
+import Providers from "../components/Providers";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -31,10 +32,12 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} antialiased`}
       >
-        <Navbar />
-        {children}
-        <Footer />
-        <Toaster />
+        <Providers>
+          <Navbar />
+          {children}
+          <Footer />
+          <Toaster />
+        </Providers>
       </body>
     </html >
   );

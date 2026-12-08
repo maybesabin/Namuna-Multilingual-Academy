@@ -33,8 +33,9 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-, "src/lib/index.js"  ],
+    ".next/dev/types/**/*.ts",
+    "src/lib/index.js"
+  ],
   "exclude": [
     "node_modules"
   ]

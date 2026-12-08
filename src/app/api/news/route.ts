@@ -1,7 +1,8 @@
 import isAdmin from "../../../lib/auth";
 import News from "../../../models/News";
-import connectDb from "../../../lib/db";
+import conectToDb from "../../../lib/db";
 import { uploadImage } from "../../../lib/cloudinary";
+import slugify from "slugify"
 
 export const runtime = "nodejs";
 
@@ -10,7 +11,7 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/jpg"];
 const DEFAULT_IMAGE = "/fallback.jpg";
 
 export async function POST(req: Request) {
-    await connectDb();
+    await conectToDb();
 
     if (!(await isAdmin())) {
         return Response.json({ message: "Unauthorized User" }, { status: 401 });
@@ -50,12 +51,18 @@ export async function POST(req: Request) {
             imagePublicId = result.public_id;
         }
 
+        const slug = slugify(title, {
+            lower: true,
+            strict: true
+        })
+
         await News.create({
             title,
             content,
             category,
             image: imageUrl,
             imagePublicId,
+            slug
         });
 
         return Response.json({ message: "News created successfully" }, { status: 201 });
@@ -65,7 +72,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
-    await connectDb();
+    await conectToDb();
 
     try {
         const news = await News.find().sort({ createdAt: -1 });

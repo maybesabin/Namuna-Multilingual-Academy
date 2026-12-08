@@ -1,36 +1,26 @@
+"use client"
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-
 import NewsCard from "./NewsCard";
-
-const news = [
-    {
-        image: "/tree-plantation.jpg",
-        category: "School Program",
-        date: "June 5, 2025",
-        title: "Tree Plantation Day",
-        description:
-            "Students and teachers participated in a tree plantation program to promote environmental awareness and a greener future.",
-    },
-    {
-        image: "/green-day.jpg",
-        category: "School Event",
-        date: "May 22, 2025",
-        title: "Green Day Celebration",
-        description:
-            "Our young learners celebrated Green Day through creative activities, performances, and lessons on protecting the environment.",
-    },
-    {
-        image: "/summer-day-celebration.jpg",
-        category: "School Celebration",
-        date: "April 18, 2025",
-        title: "Summer Day Celebration",
-        description:
-            "Students welcomed the summer season with fun-filled activities, cultural performances, games, and memorable classroom celebrations.",
-    },
-];
+import { useNews } from "@/app/hooks/news";
+import { toast } from "sonner";
+import { useEffect } from "react";
 
 const NewsContainer = () => {
+
+    const { data, isLoading, isError, error } = useNews();
+
+    useEffect(() => {
+        if (isError) {
+            toast.error(error.message || "Failed to fetch news.");
+        }
+    }, [isError, error]);
+
+    if (isLoading) return <p className="text-sm">Loading...</p>
+    if (isError) return <p className="text-sm">Unable to load news.</p>
+    if (data?.length == 0 || !data) return <p className="text-sm">No news found.</p>
+
     return (
         <section className="w-full">
 
@@ -57,7 +47,7 @@ const NewsContainer = () => {
 
             {/* Cards */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {news.map((item) => (
+                {data.map((item) => (
                     <NewsCard key={item.title} {...item} />
                 ))}
             </div>

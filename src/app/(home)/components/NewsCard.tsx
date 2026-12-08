@@ -1,20 +1,21 @@
+import { News } from "@/app/services/news.service";
+import formatDate from "@/lib/formatDate";
 import Image from "next/image";
-
-interface NewsCardProps {
-    image: string;
-    category: string;
-    date: string;
-    title: string;
-    description: string;
-}
+import Link from "next/link";
 
 const NewsCard = ({
     image,
     category,
-    date,
+    createdAt,
     title,
-    description,
-}: NewsCardProps) => {
+    content,
+    slug
+}: News) => {
+
+    const truncateText = (text: string, limit = 150) => {
+        return text.length > limit ? text.slice(0, limit) + "..." : text;
+    }
+
     return (
         <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             <div className="relative h-56">
@@ -34,16 +35,19 @@ const NewsCard = ({
                     </span>
 
                     <span className="md:text-sm text-xs text-slate-500">
-                        {date}
+                        {formatDate(createdAt)}
                     </span>
                 </div>
 
-                <h3 className="md:text-xl text-sm font-semibold text-slate-900 transition-colors hover:text-blue-700">
+                <Link
+                    href={`/news/${slug}`}
+                    className="cursor-pointer md:text-xl text-sm font-semibold text-slate-900 transition-colors hover:text-blue-700"
+                >
                     {title}
-                </h3>
+                </Link>
 
                 <p className="mt-3 text-slate-600 md:leading-7 md:text-sm text-xs">
-                    {description}
+                    {truncateText(content)}
                 </p>
             </div>
         </article>
