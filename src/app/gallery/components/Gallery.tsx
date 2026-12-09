@@ -42,7 +42,7 @@ const Gallery = () => {
     mt-14
     grid
     grid-flow-dense
-    auto-rows-[220px]
+    auto-rows-55
     gap-5
     grid-cols-1
     sm:grid-cols-2
