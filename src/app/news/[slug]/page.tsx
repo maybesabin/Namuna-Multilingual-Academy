@@ -6,24 +6,35 @@ import { ArrowLeft, Calendar, Dot } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect } from "react";
-import { toast } from "sonner";
 import test from "../../../../public/classwork.jpg"
+import formatDate from "@/lib/formatDate";
+import LoadingState from "@/components/LoadingState";
+import ErrorState from "@/components/ErrorState";
 
 const page = () => {
 
     const { slug } = useParams<{ slug: string }>()
-    const { data, isError, error, isLoading } = useNewsBySlug(slug);
+    const { data, isError, isLoading } = useNewsBySlug(slug);
 
-    useEffect(() => {
-        if (isError) {
-            toast.error(error.message || "Failed to fetch news.");
-        }
-    }, [isError, error]);
-
-    if (isLoading) return <p className="text-sm">Loading...</p>
-    if (isError) return <p className="text-sm">Unable to load news.</p>
-    if (!data) return <p className="text-sm">News not found.</p>
+    if (isLoading) return <LoadingState />
+    if (isError) {
+        <ErrorState
+            title="Failed to load article"
+            message="We couldn't retrieve this article. Please try again later."
+            backUrl="/news"
+            backLabel="Back to news"
+        />
+    }
+    if (!data) {
+        return (
+            <ErrorState
+                title="Article not found"
+                message="This article doesn't exist or may have been removed."
+                backUrl="/news"
+                backLabel="Back to news"
+            />
+        );
+    }
 
     const firstSentence = data.content.split(".")[0] + ".";
 
@@ -38,12 +49,12 @@ const page = () => {
 
             <div className="flex items-center md:gap-2">
                 <div className="bg-blue-100 md:px-3 px-2 md:py-1.5 py-1 md:text-sm text-xs rounded-full text-blue-900 uppercase">
-                    Achievements
+                    {data.category}
                 </div>
                 <Dot color="gray" />
                 <div className="flex items-center md:gap-2 gap-1">
                     <Calendar className="md:size-3.5 size-2.5" />
-                    <p className="md:text-sm text-xs">April 16, 2025</p>
+                    <p className="md:text-sm text-xs">{formatDate(data.createdAt)}</p>
                 </div>
             </div>
 
@@ -52,7 +63,7 @@ const page = () => {
             </h1>
 
             <h4 className="lg:text-lg md:text-sm text-xs md:w-3/4 font-light text-neutral-800">
-                Namuna Multilingual Academy proudly congratulates its students for their outstanding performance in the annual examinations.
+                {firstSentence}
             </h4>
 
             <ShareArticle />
