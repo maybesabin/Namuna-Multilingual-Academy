@@ -59,7 +59,7 @@ const page = () => {
             </div>
 
             <h1 className="lg:text-6xl md:text-5xl text-4xl font-semibold font-serif md:w-3/4 w-full text-neutral-800">
-                Students achieve outstanding results in annual examination
+                {data.title}
             </h1>
 
             <h4 className="lg:text-lg md:text-sm text-xs md:w-3/4 font-light text-neutral-800">
@@ -70,8 +70,9 @@ const page = () => {
 
             <Image
                 alt=""
-                src={test}
+                src={data.image}
                 width={600}
+                height={600}
                 className="w-full md:h-160 h-96 rounded-xl object-cover"
             />
 
