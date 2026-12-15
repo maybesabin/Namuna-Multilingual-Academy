@@ -6,9 +6,8 @@ import { ArrowLeft, Calendar, Dot } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import test from "../../../../public/classwork.jpg"
 import formatDate from "@/lib/formatDate";
-import LoadingState from "@/components/LoadingState";
+import LoadingState from "@/app/news/components/LoadingState";
 import ErrorState from "@/components/ErrorState";
 
 const page = () => {

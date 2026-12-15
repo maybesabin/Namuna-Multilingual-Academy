@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 interface ErrorStateProps {
-    title?: string;
+    title: string;
     message?: string;
     backUrl?: string;
     backLabel?: string;
@@ -12,8 +12,8 @@ interface ErrorStateProps {
 const ErrorState = ({
     title = "Something went wrong",
     message = "Unable to load data. Please try again later.",
-    backUrl = "/",
-    backLabel = "Go back",
+    backUrl,
+    backLabel,
 }: ErrorStateProps) => {
     return (
         <div className="min-h-87.5 w-full flex flex-col items-center justify-center text-center gap-4">
@@ -27,16 +27,18 @@ const ErrorState = ({
                     {title}
                 </h2>
                 <p className="md:text-sm text-xs text-muted-foreground max-w-sm">
-                    {message}
+                    {message && message}
                 </p>
             </div>
 
-            <Button variant="outline">
-                <Link href={backUrl} className="flex items-center gap-2 md:text-sm text-xs">
-                    <ArrowLeft className="size-4" />
-                    {backLabel}
-                </Link>
-            </Button>
+            {backUrl &&
+                <Button variant="outline">
+                    <Link href={backUrl} className="flex items-center gap-2 md:text-sm text-xs">
+                        <ArrowLeft className="size-4" />
+                        {backLabel}
+                    </Link>
+                </Button>
+            }
         </div>
     );
 };

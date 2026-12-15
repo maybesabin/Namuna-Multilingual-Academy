@@ -4,7 +4,7 @@ import { ReactNode } from "react"
 
 const NewsLayout = ({ children }: { children: ReactNode }) => {
     return (
-        <Container>
+        <Container className="items-start lg:gap-12 gap-6">
             {children}
         </Container>
     )

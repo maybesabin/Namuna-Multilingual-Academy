@@ -4,28 +4,18 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import NewsCard from "./NewsCard";
 import { useNews } from "@/app/hooks/news";
-import { toast } from "sonner";
-import { useEffect } from "react";
+import LoadingState from "@/app/news/components/LoadingState";
+import ErrorState from "@/components/ErrorState";
 
 const NewsContainer = () => {
 
-    const { data, isLoading, isError, error } = useNews();
-
-    useEffect(() => {
-        if (isError) {
-            toast.error(error.message || "Failed to fetch news.");
-        }
-    }, [isError, error]);
-
-    if (isLoading) return <p className="text-sm">Loading...</p>
-    if (isError) return <p className="text-sm">Unable to load news.</p>
-    if (data?.length == 0 || !data) return <p className="text-sm">No news found.</p>
+    const { data, isLoading, isError } = useNews();
 
     return (
         <section className="w-full">
 
             {/* Header */}
-            <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+            <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div>
                     <p className="md:text-sm text-xs font-semibold uppercase tracking-wider text-blue-600">
                         News & Events
@@ -45,13 +35,26 @@ const NewsContainer = () => {
                 </Link>
             </div>
 
-            {/* Cards */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {data.map((item) => (
-                    <NewsCard key={item.title} {...item} />
-                ))}
-            </div>
-        </section>
+            {isLoading ? (
+                <LoadingState />
+            ) : isError ? (
+                <ErrorState
+                    title="Failed to load latest updates & news."
+                    message="We couldn't retrieve this data. Please try again later."
+                />
+            ) : !data?.length ? (
+                <ErrorState
+                    title="No news found."
+                    message="There are currently no news or updates available."
+                />
+            ) : (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                    {data.map((item) => (
+                        <NewsCard key={item._id} {...item} />
+                    ))}
+                </div>
+            )}
+        </section >
     );
 };
 

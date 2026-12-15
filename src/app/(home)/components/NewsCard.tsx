@@ -17,7 +17,7 @@ const NewsCard = ({
     }
 
     return (
-        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-sm">
             <div className="relative h-56">
                 <Image
                     src={image}
@@ -30,7 +30,7 @@ const NewsCard = ({
 
             <div className="md:p-6 p-4">
                 <div className="mb-4 flex items-center justify-between">
-                    <span className="rounded-md bg-blue-700 px-3 py-1 text-xs font-medium text-white">
+                    <span className="rounded-md bg-blue-100 px-3 py-1 text-xs font-medium text-blue-900">
                         {category}
                     </span>
 
