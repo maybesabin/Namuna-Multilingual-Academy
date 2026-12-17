@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@theme {
+  --font-geist: var(--font-geist-sans);
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -86,7 +90,7 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  position:relative;
+  position: relative;
 }
 
 .dark {
@@ -127,9 +131,11 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }

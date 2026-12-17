@@ -6,14 +6,14 @@ const TextHeader = ({
 }: { caption: string; title: string; position?: "left" | "right" | "center" }) => {
     return (
         <div className={`flex flex-col items-${position} text-${position} w-full`}>
-            <h4 className="tracking-wider font-semibold text-blue-800 md:text-base text-sm uppercase mb-2">
+            <h4 className="tracking-wider text-blue-800 md:text-base text-sm uppercase mb-2">
                 {caption}
             </h4>
             <div>
-                <h2 className="font-serif xl:text-5xl md:text-4xl text-3xl font-bold">
-                    {title}
+                <h2 className="font-['Georgia'] xl:text-5xl md:text-4xl text-3xl tracking-tight">
+                    {title}.
                 </h2>
-                <div className={`h-1 md:w-24 w-16 bg-blue-800 mt-2 ${position === "right" ? "lg:ml-auto" : position === "center" ? "mx-auto" : ""}`}></div>
+                <div className={`h-0.5 md:w-24 w-16 bg-blue-800 mt-2 ${position === "right" ? "lg:ml-auto" : position === "center" ? "mx-auto" : ""}`}></div>
             </div>
         </div>
     )

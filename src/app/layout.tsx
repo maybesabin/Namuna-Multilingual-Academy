@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
+import { Poppins, Inter, Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -16,6 +16,11 @@ const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
 });
 
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans"
+})
+
 export const metadata: Metadata = {
   title: "Namuna Multilingual Academy",
   description: "Namuna Multilingual Academy",
@@ -28,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)}>
+    <html lang="en" className={cn("font-sans", inter.variable, geist.variable)}>
       <body
         className={`${poppins.variable} antialiased`}
       >
