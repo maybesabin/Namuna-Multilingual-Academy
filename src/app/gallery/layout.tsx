@@ -6,8 +6,9 @@ const GalleryLayout = ({ children }: { children: ReactNode }) => {
     return (
         <>
             <Hero
-                title="Gallery"
-                description="Explore memorable moments from our classrooms, events, and student life that showcase the spirit of our school."
+                title="Little moments"
+                subtitle="Bright futures"
+                description="From curious classroom discoveries to the joy of growing together, these are the moments that make our school."
             />
 
             <Container>

@@ -6,7 +6,8 @@ const AboutLayout = ({ children }: { children: ReactNode }) => {
     return (
         <>
             <Hero
-                title="About Us"
+                title="Our Story"
+                subtitle="About Namuna"
                 description="Discover our story, our mission, and what sets us apart. We strive to create value and bring ideas to life through everything we do."
             />
 

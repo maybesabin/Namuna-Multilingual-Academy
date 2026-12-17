@@ -7,7 +7,8 @@ const ContactLayout = ({ children }: { children: ReactNode }) => {
         <>
 
             <Hero
-                title="Bright futures"
+                title="Lets connect"
+                subtitle="Bright futures"
                 description="Get in touch with us for questions, support, or feedback. We're here to help and look forward to hearing from you."
             />
 
