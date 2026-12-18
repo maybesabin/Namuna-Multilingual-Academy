@@ -7,6 +7,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
             <Hero
                 title="Admissions"
                 description="Take the first step toward a bright future. Explore our admission process, requirements, and apply with ease."
+                subtitle="The First Step"
             />
 
             <Container className="items-start">
