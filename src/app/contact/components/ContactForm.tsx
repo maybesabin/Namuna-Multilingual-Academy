@@ -24,37 +24,6 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 
-const FormSubmit = ({
-    event,
-    fullName,
-    email,
-    message,
-    subject,
-}: {
-    event: FormEvent<HTMLFormElement>
-    fullName: string
-    email: string
-    message: string
-    subject: string | null
-}) => {
-    event.preventDefault()
-
-    if (!fullName.trim() || !email.trim() || !message.trim()) {
-        toast.error("Please fill in all required fields.")
-        return
-    }
-
-    if (!subject) {
-        toast.error("Please select a subject.")
-        return
-    }
-
-    subject = toSlug(subject)
-
-    toast.success("Message sent successfully!")
-    console.log({ fullName, email, message, subject })
-}
-
 const toSlug = (label: string) =>
     label.toLowerCase().replace(/\s+/g, "-")
 
@@ -62,8 +31,45 @@ const toSlug = (label: string) =>
 const ContactForm = () => {
     const [fullName, setFullName] = useState("")
     const [email, setEmail] = useState("")
+    const [phone, setPhone] = useState("")
     const [message, setMessage] = useState("")
     const [subject, setSubject] = useState<string | null>(null)
+
+    const FormSubmit = ({
+        event,
+        fullName,
+        email,
+        message,
+        subject,
+    }: {
+        event: FormEvent<HTMLFormElement>
+        fullName: string
+        email: string
+        message: string
+        subject: string | null
+    }) => {
+        event.preventDefault()
+
+        if (!fullName.trim() || !email.trim() || !message.trim()) {
+            toast.error("Please fill in all required fields.")
+            return
+        }
+
+        if (!subject) {
+            toast.error("Please select a subject.")
+            return
+        }
+
+        subject = toSlug(subject)
+
+        setFullName("")
+        setEmail("")
+        setMessage("")
+        setSubject("")
+        setPhone("")
+        toast.success("Message sent successfully!")
+        console.log({ fullName, email, message, subject })
+    }
 
     const items = [
         { label: "ADMISSIONS INQUIRY", value: "ADMISSIONS INQUIRY" },
@@ -104,7 +110,14 @@ const ContactForm = () => {
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">Phone Number</Label>
-                                <Input id="phone" type="text" placeholder="123-456-7890" required />
+                                <Input
+                                    value={phone}
+                                    onChange={(event) => setPhone(event.target.value)}
+                                    id="phone"
+                                    type="text"
+                                    placeholder="123-456-7890"
+                                    required
+                                />
                             </div>
                         </div>
 
