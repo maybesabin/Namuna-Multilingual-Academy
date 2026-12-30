@@ -1,3 +1,4 @@
+import isAdmin from "@/lib/auth";
 import connectToDb from "@/lib/db";
 import Contact from "@/models/Contact";
 import { NextResponse } from "next/server";
@@ -41,6 +42,20 @@ export async function POST(request: Request) {
         })
 
         return NextResponse.json({ message: "Form submitted successfully" }, { status: 201 });
+    } catch (error) {
+        return NextResponse.json({ message: "Something went wrong" }, { status: 500 })
+    }
+}
+
+export async function GET(request: Request) {
+    await connectToDb()
+    try {
+        if (!(await isAdmin())) {
+            return Response.json({ message: "Unauthorized User" }, { status: 401 });
+        }
+
+        const contacts = await Contact.find().select("fullName phoneNumber email message subject")
+        return NextResponse.json({ contacts }, { status: 200 })
     } catch (error) {
         return NextResponse.json({ message: "Something went wrong" }, { status: 500 })
     }

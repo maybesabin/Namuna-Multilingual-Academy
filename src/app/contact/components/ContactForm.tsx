@@ -1,12 +1,12 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -24,9 +24,15 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 
-const toSlug = (label: string) =>
-    label.toLowerCase().replace(/\s+/g, "-")
+const MAX_WORDS = 500
 
+// Values must match SUBJECTS on the backend
+const items = [
+    { label: "ADMISSIONS INQUIRY", value: "admissions_inquiry" },
+    { label: "GENERAL FEEDBACK", value: "general_feedback" },
+    { label: "ACADEMIC QUESTION", value: "academic_question" },
+    { label: "OTHER", value: "other" },
+]
 
 const ContactForm = () => {
     const [fullName, setFullName] = useState("")
@@ -34,23 +40,14 @@ const ContactForm = () => {
     const [phone, setPhone] = useState("")
     const [message, setMessage] = useState("")
     const [subject, setSubject] = useState<string | null>(null)
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
-    const FormSubmit = ({
-        event,
-        fullName,
-        email,
-        message,
-        subject,
-    }: {
-        event: FormEvent<HTMLFormElement>
-        fullName: string
-        email: string
-        message: string
-        subject: string | null
-    }) => {
+    const wordCount = message.trim().split(/\s+/).filter(Boolean).length
+
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
 
-        if (!fullName.trim() || !email.trim() || !message.trim()) {
+        if (!fullName.trim() || !phone.trim() || !email.trim() || !message.trim()) {
             toast.error("Please fill in all required fields.")
             return
         }
@@ -60,23 +57,47 @@ const ContactForm = () => {
             return
         }
 
-        subject = toSlug(subject)
+        if (wordCount > MAX_WORDS) {
+            toast.error(`Message cannot exceed ${MAX_WORDS} words.`)
+            return
+        }
 
-        setFullName("")
-        setEmail("")
-        setMessage("")
-        setSubject("")
-        setPhone("")
-        toast.success("Message sent successfully!")
-        console.log({ fullName, email, message, subject })
+        setIsSubmitting(true)
+        const toastId = toast.loading("Sending your message...")
+
+        try {
+            // Change the URL if your route.ts is in a different folder
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    fullName: fullName.trim(),
+                    phoneNumber: phone.trim(),
+                    email: email.trim().toLowerCase(),
+                    subject,
+                    message: message.trim(),
+                }),
+            })
+
+            const data = await res.json()
+
+            if (!res.ok) {
+                toast.error(data.message ?? data.error ?? "Something went wrong", { id: toastId })
+                return
+            }
+
+            toast.success(data.message ?? "Message sent successfully!", { id: toastId })
+            setFullName("")
+            setEmail("")
+            setPhone("")
+            setMessage("")
+            setSubject(null)
+        } catch {
+            toast.error("Something went wrong. Please try again.", { id: toastId })
+        } finally {
+            setIsSubmitting(false)
+        }
     }
-
-    const items = [
-        { label: "ADMISSIONS INQUIRY", value: "ADMISSIONS INQUIRY" },
-        { label: "GENERAL FEEDBACK", value: "GENERAL FEEDBACK" },
-        { label: "ACADEMIC QUESTION", value: "ACADEMIC QUESTION" },
-        { label: "OTHER", value: "OTHER" },
-    ]
 
     return (
         <Card className="w-full">
@@ -88,11 +109,7 @@ const ContactForm = () => {
             </CardHeader>
 
             <CardContent>
-                <form
-                    onSubmit={(event) =>
-                        FormSubmit({ event, fullName, email, message, subject })
-                    }
-                >
+                <form onSubmit={handleSubmit}>
                     <div className="flex flex-col gap-6">
 
                         {/* Name  & Phone*/}
@@ -111,11 +128,11 @@ const ContactForm = () => {
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">Phone Number</Label>
                                 <Input
+                                    id="phone"
+                                    type="tel"
+                                    placeholder="123-456-7890"
                                     value={phone}
                                     onChange={(event) => setPhone(event.target.value)}
-                                    id="phone"
-                                    type="text"
-                                    placeholder="123-456-7890"
                                     required
                                 />
                             </div>
@@ -138,8 +155,8 @@ const ContactForm = () => {
                         <div className="grid gap-2">
                             <Label htmlFor="subject">Subject</Label>
 
-                            <Select value={subject} onValueChange={(val) => setSubject(val)}>
-                                <SelectTrigger className="w-full">
+                            <Select items={items} value={subject} onValueChange={(val) => setSubject(val)}>
+                                <SelectTrigger id="subject" className="w-full">
                                     <SelectValue placeholder="Select a subject" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -159,7 +176,6 @@ const ContactForm = () => {
                         <div className="grid gap-2">
                             <Label htmlFor="message">Message</Label>
                             <Textarea
-                                maxLength={500}
                                 style={{ resize: "none" }}
                                 className="h-36"
                                 id="message"
@@ -168,17 +184,30 @@ const ContactForm = () => {
                                 onChange={(event) => setMessage(event.target.value)}
                                 required
                             />
+                            <p className={`text-right text-xs ${wordCount > MAX_WORDS ? "text-red-600" : "text-muted-foreground"}`}>
+                                {wordCount}/{MAX_WORDS} words
+                            </p>
                         </div>
                     </div>
 
-                    <Button type="submit" className="w-full h-14 mt-6 bg-blue-700 hover:bg-blue-600">
-                        Send Message
+                    <Button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full h-14 mt-6 bg-blue-700 hover:bg-blue-600"
+                    >
+                        {isSubmitting ? (
+                            <>
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                Sending...
+                            </>
+                        ) : (
+                            "Send Message"
+                        )}
                     </Button>
                 </form>
             </CardContent>
-        </Card >
+        </Card>
     )
 }
 
 export default ContactForm
-
