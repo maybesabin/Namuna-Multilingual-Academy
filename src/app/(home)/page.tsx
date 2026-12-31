@@ -1,9 +1,9 @@
-import Hero from "./components/Hero";
 import FeaturesSection from "./components/FeaturesSection";
 import Container from "@/components/Container";
 import PrincipalMessage from "./components/PrincipalMessage";
 import Statistics from "./components/Statistics";
 import NewsContainer from "./components/NewsContainer";
+import Hero from "./components/Hero"
 
 export default function Home() {
   return (
