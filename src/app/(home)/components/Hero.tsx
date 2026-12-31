@@ -17,7 +17,7 @@ const button =
 
 export default function HeroSection() {
     return (
-        <section className="relative isolate flex w-full flex-col items-center justify-center overflow-hidden border-t border-slate-100 bg-white text-white h-[90svh]">
+        <section className="relative isolate flex w-full flex-col items-center justify-center overflow-hidden border-t border-slate-100 bg-white text-white min-h-[90svh]">
             <div className="w-full px-4 py-14 lg:py-16 xl:w-340 xl:px-6">
                 <div className="lg:max-w-140">
                     <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-200">
