@@ -31,18 +31,18 @@ export default function HeroSection() {
                         Academy
                     </h1>
 
-                    <p className="mt-7 max-w-140 text-lg leading-relaxed text-white/90">
+                    <p className="mt-7 max-w-140 lg:text-lg md:text-sm text-xs leading-relaxed text-white/90">
                         Empowering students through quality education and multilingual
                         excellence in Nepal, where curiosity, character and confidence
                         grow together.
                     </p>
 
                     <div className="mt-9 flex flex-wrap gap-4 w-full">
-                        <Link href="/admissions" className={`${button} bg-blue-600 text-white hover:bg-blue-700`}>
+                        <Link href="/admissions" className={`${button} md:text-sm text-xs bg-blue-600 text-white hover:bg-blue-700`}>
                             Apply for Admissions
                             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </Link>
-                        <Link href="/academics" className={`${button} border border-[#1c3a6e]/30 bg-white text-[#1c3a6e] hover:border-blue-600 hover:text-blue-600`}>
+                        <Link href="/academics" className={`${button} md:text-sm text-xs border border-[#1c3a6e]/30 bg-white text-[#1c3a6e] hover:border-blue-600 hover:text-blue-600`}>
                             Explore Academics
                             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
