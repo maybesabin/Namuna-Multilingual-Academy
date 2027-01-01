@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Inter, Geist } from "next/font/google";
+import { Poppins, Inter, Geist, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,6 +15,11 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
 });
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage-sans"
+})
 
 const geist = Geist({
   subsets: ["latin"],
@@ -33,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable, geist.variable)}>
+    <html lang="en" className={cn("font-sans", inter.variable, geist.variable, bricolage.variable)}>
       <body
         className={`${poppins.variable} antialiased`}
       >

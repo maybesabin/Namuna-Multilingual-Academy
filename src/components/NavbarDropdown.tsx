@@ -31,7 +31,7 @@ const NavbarDropdown = ({
         { title: "About", href: "/about" },
         { title: "Academics", href: "/academics" },
         { title: "Gallery", href: "/gallery" },
-        { title: "news", href: "/news" },
+        { title: "News", href: "/news" },
         { title: "Contact", href: "/contact" },
         { title: "Admissions", href: "/admissions" }
     ]
