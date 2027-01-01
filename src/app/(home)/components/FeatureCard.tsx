@@ -1,37 +1,24 @@
-import { StaticImport } from "next/dist/shared/lib/get-img-props";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
-interface FeatureCardProps {
-    icon: StaticImport;
+type FeatureCardProps = {
+    icon: StaticImageData;
     title: string;
     description: string;
-}
+    card: string;
+    heading: string;
+    body: string;
+    art: string;
+};
 
-const FeatureCard = ({
-    icon,
-    title,
-    description,
-}: FeatureCardProps) => {
+const FeatureCard = ({ icon, title, description, card, heading, body, art }: FeatureCardProps) => {
     return (
-        <div className="flex items-start gap-6 p-6">
-            <Image
-                alt=""
-                src={icon}
-                height={900}
-                width={900}
-                className="h-12 w-12"
-            />
-
+        <li className={`flex min-h-60 flex-col justify-between gap-6 rounded-2xl p-7 ${card}`}>
+            <Image src={icon} alt="" width={256} height={256} className={`self-end drop-shadow-xl ${art}`} />
             <div>
-                <h3 className="text-lg font-semibold text-slate-900">
-                    {title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-7 text-slate-600">
-                    {description}
-                </p>
+                <h3 className={`font-bold ${heading} font-bricolage`}>{title}</h3>
+                <p className={`mt-2 max-w-md leading-relaxed ${body}`}>{description}</p>
             </div>
-        </div>
+        </li>
     );
 };
 

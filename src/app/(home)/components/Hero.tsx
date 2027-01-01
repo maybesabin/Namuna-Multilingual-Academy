@@ -48,7 +48,7 @@ export default function HeroSection() {
                         </Link>
                     </div>
 
-                    <ul className="mt-12 flex sm:flex-row flex-col sm:flex-wrap gap-x-8 sm:gap-y-3 gap-y-4 border-t pt-6 text-sm border-white/25 text-white/90">
+                    <ul className="mt-12 flex sm:flex-row flex-col sm:flex-wrap gap-x-8 sm:gap-y-3 gap-y-4 border-t pt-6 md:text-sm text-xs border-white/25 text-white/90">
                         {highlights.map(({ icon: Icon, label }) => (
                             <li key={label} className="flex items-center gap-2">
                                 <Icon className="size-4 text-blue-300" />

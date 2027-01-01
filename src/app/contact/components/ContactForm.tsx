@@ -66,7 +66,6 @@ const ContactForm = () => {
         const toastId = toast.loading("Sending your message...")
 
         try {
-            // Change the URL if your route.ts is in a different folder
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

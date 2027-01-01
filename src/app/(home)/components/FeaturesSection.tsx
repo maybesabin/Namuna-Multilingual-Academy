@@ -1,47 +1,56 @@
 import FeatureCard from "./FeatureCard";
-import shield from "../../../assets/shield.png"
-import books from "../../../assets/stack-of-books.png"
-import teacher from "../../../assets/teacher.png"
-import trophy from "../../../assets/trophy-star.png"
+import books from "../../../assets/books.webp"
+import shield from "../../../assets/shield.webp"
+import teacher from "../../../assets/teacher.webp"
+import trophy from "../../../assets/trophy.webp"
 
 const features = [
     {
-        title: "Quality Education",
-        description:
-            "We deliver a well-rounded curriculum that empowers students to excel.",
         icon: books,
+        title: "Quality Education",
+        description: "We deliver a well-rounded curriculum that empowers students to excel.",
+        card: "bg-linear-to-br from-blue-600 to-blue-800 text-white lg:col-span-2 lg:row-span-2 lg:p-10",
+        heading: "text-2xl lg:text-4xl",
+        body: "text-blue-100 lg:text-lg",
+        art: "size-28 lg:size-60",
     },
     {
-        title: "Experienced Faculty",
-        description:
-            "Our passionate teachers inspire and guide students every step of the way.",
         icon: teacher,
+        title: "Experienced Faculty",
+        description: "Our passionate teachers inspire and guide students every step of the way.",
+        card: "bg-[#1c3a6e] text-white lg:col-span-2",
+        heading: "text-xl",
+        body: "text-blue-100",
+        art: "size-20 lg:size-24",
     },
     {
-        title: "Holistic Development",
-        description:
-            "We focus on academics, sports, arts, and character building.",
         icon: trophy,
+        title: "Holistic Development",
+        description: "We focus on academics, sports, arts, and character building.",
+        card: "bg-amber-300 text-[#1c3a6e]",
+        heading: "text-xl",
+        body: "text-[#1c3a6e]/80",
+        art: "size-20 lg:size-24",
     },
     {
-        title: "Safe & Supportive",
-        description:
-            "A secure and inclusive environment where every child feels valued.",
         icon: shield,
+        title: "Safe & Supportive",
+        description: "A secure and inclusive environment where every child feels valued.",
+        card: "bg-blue-100 text-[#1c3a6e]",
+        heading: "text-xl",
+        body: "text-[#1c3a6e]/80",
+        art: "size-20 lg:size-24",
     },
-];
+]
 
 const FeaturesSection = () => {
     return (
-        <section className="mx-auto w-full">
-            <div className="grid divide-y divide-slate-200 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-4">
+        <section className="w-full bg-white">
+            <ul className="grid w-full gap-4 md:py-16 py-0 pb-8 sm:grid-cols-2 lg:grid-cols-4 xl:w-340 ">
                 {features.map((feature) => (
-                    <FeatureCard
-                        key={feature.title}
-                        {...feature}
-                    />
+                    <FeatureCard key={feature.title} {...feature} />
                 ))}
-            </div>
+            </ul>
         </section>
     );
 };

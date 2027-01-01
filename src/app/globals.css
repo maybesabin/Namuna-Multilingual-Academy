@@ -4,6 +4,7 @@
 
 @theme {
   --font-geist: var(--font-geist-sans);
+  --font-bricolage: var(--font-bricolage-sans);
 }
 
 @custom-variant dark (&:is(.dark *));
