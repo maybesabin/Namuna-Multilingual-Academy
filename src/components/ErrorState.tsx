@@ -23,7 +23,7 @@ const ErrorState = ({
             </div>
 
             <div className="space-y-2">
-                <h2 className="md:text-xl text-lg font-semibold font-serif">
+                <h2 className="md:text-xl text-lg font-semibold">
                     {title}
                 </h2>
                 <p className="md:text-sm text-xs text-muted-foreground max-w-sm">

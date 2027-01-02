@@ -69,7 +69,7 @@ const page = () => {
 
                     <Link
                         href={`/news/${data[0].slug}`}
-                        className='font-serif font-bold xl:text-4xl md:text-3xl text-2xl w-3/4 cursor-pointer hover:text-blue-700 transition-all'
+                        className='font-bold xl:text-4xl md:text-3xl text-2xl w-3/4 cursor-pointer hover:text-blue-700 transition-all'
                     >
                         {data[0].title}
                     </Link>

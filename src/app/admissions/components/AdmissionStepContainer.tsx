@@ -36,14 +36,24 @@ const AdmissionStepContainer = () => {
     ];
 
     return (
-        <div className="lg:mt-12 mt-8 lg:mb-20 mb-16 grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 md:gap-4">
-            {steps.map((step, idx) => (
-                <AdmissionStepCard
-                    key={idx}
-                    step={idx + 1}
-                    {...step}
-                />
-            ))}
+        <div className="grid grid-cols-1 md:gap-4">
+
+            <div className="text-center">
+                <h2 className="text-3xl font-semibold">How admission works</h2>
+                <p className="mt-2 text-slate-500">Four steps from application to enrollment</p>
+            </div>
+
+            <ol className="mt-12 grid lg:grid-cols-4">
+                {steps.map((s, i) => (
+                    <AdmissionStepCard
+                        key={s.title}
+                        step={i + 1}
+                        title={s.title}
+                        description={s.description}
+                        icon={s.icon}
+                    />
+                ))}
+            </ol>
         </div>
     )
 }

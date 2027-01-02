@@ -1,13 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
 import {
     Select,
     SelectContent,
@@ -16,324 +14,166 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 
-const grades = [
-    "Nursery",
-    "LKG",
-    "UKG",
-    "Grade 1",
-    "Grade 2",
-    "Grade 3",
-    "Grade 4",
-    "Grade 5",
-]
+const grades = ["Nursery", "LKG", "UKG", "Grade 1", "Grade 2", "Grade 3"]
+const control = "h-11 rounded-[10px]"
+
+const initialData = {
+    fullName: "",
+    dob: "",
+    gender: "",
+    photo: null as File | null,
+    parentName: "",
+    relationship: "",
+    phone: "",
+    email: "",
+    address: "",
+    gradeApplying: "",
+    currentSchool: "",
+}
+type TextField = Exclude<keyof typeof initialData, "photo">
+
+const Optional = () => <span className="font-normal text-muted-foreground">Optional</span>
+
+const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+    <div className="min-w-0 space-y-5 p-5 sm:p-8">
+        <h3 className="text-xl font-semibold">{title}</h3>
+        {children}
+    </div>
+)
 
 const AdmissionForm = () => {
-    const [formData, setFormData] = useState({
-        // Student
-        fullName: "",
-        dob: "",
-        gender: "",
-        photo: null as File | null,
+    const [formData, setFormData] = useState(initialData)
+    const [preview, setPreview] = useState("")
+    const [formKey, setFormKey] = useState(0)
 
-        // Parent
-        parentName: "",
-        relationship: "",
-        phone: "",
-        email: "",
-        occupation: "",
-        parentAddress: "",
+    const set = (name: keyof typeof initialData, value: string | File | null) =>
+        setFormData((prev) => ({ ...prev, [name]: value }))
 
-        // Academic
-        gradeApplying: "",
-        currentSchool: "",
-        lastGrade: "",
-        reason: "",
+    const field = (name: TextField) => ({
+        id: name,
+        name,
+        value: formData[name],
+        className: control,
+        onChange: (e: React.ChangeEvent<HTMLInputElement>) => set(name, e.target.value),
     })
 
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-    ) => {
-        const { name, value } = e.target
-
-        if (e.target instanceof HTMLInputElement && e.target.type === "file") {
-            const target = e.target as HTMLInputElement
-            const file = target.files?.[0] ?? null
-
-            setFormData((prev) => ({
-                ...prev,
-                [name]: file,
-            }))
-            return
-        }
-
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }))
+    const handlePhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0] ?? null
+        if (preview) URL.revokeObjectURL(preview)
+        setPreview(file ? URL.createObjectURL(file) : "")
+        set("photo", file)
     }
 
-    const handleSelect = (name: string, value: string) => {
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }))
-    }
+    const choices = (name: "gender" | "relationship", legend: string, options: string[]) => (
+        <fieldset>
+            <legend className="mb-2 text-sm font-medium">{legend}</legend>
+            <div className="grid grid-cols-3 gap-1 rounded-[10px] bg-muted p-1">
+                {options.map((option) => (
+                    <label key={option} className="relative cursor-pointer">
+                        <input
+                            type="radio"
+                            name={name}
+                            value={option}
+                            required
+                            checked={formData[name] === option}
+                            onChange={() => set(name, option)}
+                            className="peer absolute inset-0 opacity-0"
+                        />
+                        <span className="pointer-events-none relative block rounded-md bg-background py-2 text-center text-sm peer-checked:bg-blue-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400">
+                            {option}
+                        </span>
+                    </label>
+                ))}
+            </div>
+        </fieldset>
+    )
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
-
         console.log(formData)
-
         toast.success("Admission application submitted successfully!")
+        setFormData(initialData)
+        setPreview("")
+        setFormKey((k) => k + 1)
     }
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="grid gap-10 lg:grid-cols-3 lg:mt-12 mt-8 w-full"
-        >
-            {/* Student */}
-            <div className="space-y-5 w-full">
-                <h3 className="text-xl font-semibold">Student Information</h3>
+        <form key={formKey} onSubmit={handleSubmit} className="mt-8 w-full rounded-2xl border bg-card lg:mt-12">
+            <div className="grid divide-y lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+                <Section title="Student">
+                    <div>
+                        <p className="mb-2 text-sm font-medium">Photo of student</p>
+                        <label className="relative flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-blue-300 bg-blue-50/60 p-3.5 focus-within:ring-2 focus-within:ring-blue-400 dark:bg-blue-950/20">
+                            <input type="file" accept="image/png,image/jpeg" required onChange={handlePhoto} className="absolute inset-0 cursor-pointer opacity-0" />
+                            {preview ? (
+                                <img src={preview} alt="Selected student photo" className="h-18 w-14 shrink-0 rounded-lg object-cover" />
+                            ) : (
+                                <span className="h-18 w-14 shrink-0 rounded-lg bg-blue-100 dark:bg-blue-900/40" />
+                            )}
+                            <span className="min-w-0">
+                                <span className="block truncate font-semibold text-blue-700">
+                                    {formData.photo?.name ?? "Upload a photo"}
+                                </span>
+                                <span className="text-xs text-muted-foreground">Passport size, JPG or PNG</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="fullName">Full name</Label>
+                        <Input {...field("fullName")} placeholder="Student’s full name" required />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="dob">Date of birth</Label>
+                        <Input {...field("dob")} type="date" required />
+                    </div>
+                    {choices("gender", "Gender", ["Male", "Female", "Other"])}
+                </Section>
 
-                <div className="space-y-2">
-                    <Label htmlFor="fullName">Full Name *</Label>
-                    <Input
-                        id="fullName"
-                        name="fullName"
-                        placeholder="Enter student's full name"
-                        value={formData.fullName}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
+                <Section title="Parent or guardian">
+                    <div className="space-y-2">
+                        <Label htmlFor="parentName">Full name</Label>
+                        <Input {...field("parentName")} placeholder="Parent or guardian’s name" required />
+                    </div>
+                    {choices("relationship", "Relationship", ["Father", "Mother", "Other"])}
+                    <div className="space-y-2">
+                        <Label htmlFor="phone">Phone number</Label>
+                        <Input {...field("phone")} type="tel" placeholder="98XXXXXXXX" required />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email address <Optional /></Label>
+                        <Input {...field("email")} type="email" placeholder="name@example.com" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="address">Home address</Label>
+                        <Input {...field("address")} placeholder="Ghorahi, Narayanpur" required />
+                    </div>
+                </Section>
 
-                <div className="space-y-2">
-                    <Label htmlFor="dob">Date of Birth *</Label>
-                    <Input
-                        id="dob"
-                        name="dob"
-                        type="date"
-                        value={formData.dob}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-
-                <div className="space-y-2 w-full">
-                    <Label>Gender *</Label>
-
-                    <Select
-                        onValueChange={(value) =>
-                            handleSelect("gender", value as string)
-                        }
-                    >
-                        <SelectTrigger className={"w-full"}>
-                            <SelectValue placeholder="Select Gender" />
-                        </SelectTrigger>
-
-                        <SelectContent>
-                            <SelectItem value="Male">Male</SelectItem>
-                            <SelectItem value="Female">Female</SelectItem>
-                            <SelectItem value="Other">Other</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="photo">Photo of Student *</Label>
-                    <Input
-                        id="photo"
-                        name="photo"
-                        type="file"
-                        accept="image/*"
-                        onChange={handleChange}
-                        required
-                    />
-                    <p className="text-muted-foreground text-xs">
-                        Passport size photo
-                    </p>
-                </div>
+                <Section title="Academics">
+                    <div className="space-y-2">
+                        <Label>Grade applying for</Label>
+                        <Select required name="gradeApplying" onValueChange={(value) => set("gradeApplying", value as string)}>
+                            <SelectTrigger className="h-11! w-full rounded-[10px]">
+                                <SelectValue placeholder="Select grade" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {grades.map((grade) => (
+                                    <SelectItem key={grade} value={grade}>{grade}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="currentSchool">Current school <Optional /></Label>
+                        <Input {...field("currentSchool")} placeholder="School name" />
+                    </div>
+                </Section>
             </div>
 
-            {/* Parent */}
-            <div className="space-y-5 w-full">
-                <h3 className="text-xl font-semibold">
-                    Parent / Guardian Information
-                </h3>
-
-                <div className="space-y-2">
-                    <Label htmlFor="parentName">
-                        Parent / Guardian Name *
-                    </Label>
-                    <Input
-                        id="parentName"
-                        name="parentName"
-                        placeholder="Enter name"
-                        value={formData.parentName}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-
-                <div className="space-y-2 w-full">
-                    <Label>Relationship *</Label>
-
-                    <Select
-                        onValueChange={(value) =>
-                            handleSelect("relationship", value as string)
-                        }
-                    >
-                        <SelectTrigger className={"w-full"}>
-                            <SelectValue placeholder="Select" />
-                        </SelectTrigger>
-
-                        <SelectContent>
-                            <SelectItem value="Father">Father</SelectItem>
-                            <SelectItem value="Mother">Mother</SelectItem>
-                            <SelectItem value="Guardian">Guardian</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number *</Label>
-                    <Input
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter phone number"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="email">Email Address *</Label>
-                    <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="Enter email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="occupation">Occupation</Label>
-                    <Input
-                        id="occupation"
-                        name="occupation"
-                        placeholder="Enter occupation"
-                        value={formData.occupation}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="parentAddress">Address</Label>
-                    <Input
-                        id="parentAddress"
-                        name="parentAddress"
-                        placeholder="Enter address (if different)"
-                        value={formData.parentAddress}
-                        onChange={handleChange}
-                    />
-                </div>
-            </div>
-
-            {/* Academic */}
-            <div className="space-y-5 w-full">
-                <h3 className="text-xl font-semibold">
-                    Academic Information
-                </h3>
-
-                <div className="space-y-2 w-full">
-                    <Label>Grade Applying For *</Label>
-
-                    <Select
-                        onValueChange={(value) =>
-                            handleSelect("gradeApplying", value as string)
-                        }
-                    >
-                        <SelectTrigger className={"w-full"}>
-                            <SelectValue placeholder="Select Grade" />
-                        </SelectTrigger>
-
-                        <SelectContent>
-                            {grades.map((grade) => (
-                                <SelectItem
-                                    key={grade}
-                                    value={grade}
-                                >
-                                    {grade}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="currentSchool">
-                        Current School
-                    </Label>
-                    <Input
-                        id="currentSchool"
-                        name="currentSchool"
-                        placeholder="Enter current school"
-                        value={formData.currentSchool}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <div className="space-y-2 w-full">
-                    <Label>Last Grade Completed *</Label>
-
-                    <Select
-                        onValueChange={(value) =>
-                            handleSelect("lastGrade", value as string)
-                        }
-                    >
-                        <SelectTrigger className={"w-full"}>
-                            <SelectValue placeholder="Select Grade" />
-                        </SelectTrigger>
-
-                        <SelectContent>
-                            {grades.map((grade) => (
-                                <SelectItem
-                                    key={grade}
-                                    value={grade}
-                                >
-                                    {grade}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                </div>
-
-                <div className="space-y-2">
-                    <Label htmlFor="reason">
-                        Why do you want to join our school?
-                    </Label>
-
-                    <Textarea
-                        id="reason"
-                        name="reason"
-                        placeholder="Write your answer..."
-                        rows={6}
-                        value={formData.reason}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <Button
-                    type="submit"
-                    className="w-full bg-blue-700 hover:bg-blue-600"
-                >
-                    Submit Application
-                    <ArrowRight className="ml-2 h-4 w-4" />
+            <div className="flex flex-col gap-4 border-t p-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                <p className="text-sm text-muted-foreground">All fields are required unless marked optional.</p>
+                <Button type="submit" className="h-12 w-full rounded-[10px] bg-blue-700 px-8 text-white hover:bg-blue-600 sm:w-auto">
+                    Submit application
                 </Button>
             </div>
         </form>

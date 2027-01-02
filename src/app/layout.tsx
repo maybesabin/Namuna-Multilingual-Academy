@@ -18,7 +18,7 @@ const poppins = Poppins({
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-bricolage-sans"
+  variable: "--font-bricolage"
 })
 
 const geist = Geist({
