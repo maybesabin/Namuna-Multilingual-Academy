@@ -78,7 +78,7 @@ export default function page() {
           <div className="md:grid hidden lg:grid-cols-3 grid-cols-2 gap-3 mt-6">
             {blueBoxes.map((box, index) => (
               <div key={index} className="bg-blue-100/60 py-6 rounded-xl border border-blue-200 text-center">
-                <h3 className="text-3xl font-bold text-blue-800 font-serif">{box.title}</h3>
+                <h3 className="text-3xl font-bold text-blue-800">{box.title}</h3>
                 <p className="text-gray-600 text-xs mt-1">{box.subtitle}</p>
               </div>
             ))}

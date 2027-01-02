@@ -4,7 +4,7 @@ const TextHeader = ({
     position = "left"
 }: { caption: string; title: string; position?: "left" | "right" | "center" }) => {
     return (
-        <div className={`font-bricolage flex flex-col ${position == "right" ? "items-end" : `items-${position}`} text-${position} w-full`}>
+        <div className={`flex flex-col ${position == "right" ? "items-end" : `items-${position}`} text-${position} w-full`}>
             <h4 className="tracking-wider text-blue-800 md:text-base text-sm uppercase mb-2 font-medium">
                 {caption}
             </h4>

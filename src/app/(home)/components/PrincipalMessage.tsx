@@ -12,7 +12,7 @@ const PrincipalMessage = () => {
                     Message From The Principal
                 </p>
 
-                <h2 className="font-bricolage mt-3 max-md:mt-2 xl:text-5xl lg:text-4xl md:text-3xl text-2xl font-bold leading-tight text-slate-900">
+                <h2 className="mt-3 max-md:mt-2 xl:text-5xl lg:text-4xl md:text-3xl text-2xl font-bold leading-tight text-slate-900">
                     Inspiring Every Student
                     <br />
                     To Reach Their Potential

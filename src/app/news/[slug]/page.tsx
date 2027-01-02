@@ -57,7 +57,7 @@ const page = () => {
                 </div>
             </div>
 
-            <h1 className="lg:text-6xl md:text-5xl text-4xl font-semibold font-serif md:w-3/4 w-full text-neutral-800">
+            <h1 className="lg:text-6xl md:text-5xl text-4xl font-semibold md:w-3/4 w-full text-neutral-800">
                 {data.title}
             </h1>
 
